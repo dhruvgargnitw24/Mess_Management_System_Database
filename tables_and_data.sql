@@ -35,7 +35,7 @@ CREATE TABLE STUDENT (
 CREATE TABLE PAYMENT (
     Transaction_id VARCHAR2(20),
     Amount NUMBER(10,2),
-    Payment_Date DATE,  -- Changed from 'Date' to avoid Oracle reserved keyword conflict
+    Payment_Date DATE, 
     Roll_number VARCHAR2(20),
     Vendor_id NUMBER(10),
     PRIMARY KEY (Transaction_id),
@@ -59,7 +59,7 @@ CREATE TABLE FEEDBACK (
 CREATE TABLE REPRESENTATIVES (
     Roll_no VARCHAR2(20) PRIMARY KEY,
     Name VARCHAR2(50),
-    Rep_Role VARCHAR2(30), -- Changed from 'Role' to avoid Oracle reserved keyword conflict
+    Rep_Role VARCHAR2(30),
     Mess_id NUMBER(10),
     FOREIGN KEY (Mess_id) REFERENCES MESS(id)
 );
@@ -78,7 +78,7 @@ CREATE TABLE WARDEN (
 CREATE TABLE WORKERS (
     id NUMBER(10) PRIMARY KEY,
     Name VARCHAR2(50),
-    Worker_Role VARCHAR2(30), -- Changed from 'Role' to avoid Oracle reserved keyword conflict
+    Worker_Role VARCHAR2(30),
     Contact_no_1 VARCHAR2(15),
     Contact_no_2 VARCHAR2(15),
     Mess_id NUMBER(10),
@@ -88,7 +88,7 @@ CREATE TABLE WORKERS (
 -- Table 9: DAILY_MENU (Weak entity)
 CREATE TABLE DAILY_MENU (
     Mess_id NUMBER(10),
-    Menu_Day VARCHAR2(10), -- Changed from 'Day' to avoid potential SQL keyword conflict
+    Menu_Day VARCHAR2(10), 
     ItemId NUMBER(10),
     DishName VARCHAR2(50),
     Category VARCHAR2(30),
@@ -100,8 +100,8 @@ CREATE TABLE DAILY_MENU (
 -- Table 10: SPECIAL_DINNER (Weak entity)
 CREATE TABLE SPECIAL_DINNER (
     Mess_id NUMBER(10),
-    Dinner_Number NUMBER(10), -- Changed from 'Number' to avoid Oracle reserved keyword conflict
-    Dinner_Date DATE,         -- Changed from 'Date' to avoid Oracle reserved keyword conflict
+    Dinner_Number NUMBER(10), 
+    Dinner_Date DATE,         
     Theme VARCHAR2(50),
     PRIMARY KEY (Mess_id, Dinner_Number),
     FOREIGN KEY (Mess_id) REFERENCES MESS(id)
